@@ -591,52 +591,6 @@
       }
     }
 
-
-    /* ===== ĐĂNG NHẬP & DANH SÁCH TÀI KHOẢN GAME ===== */
-    .nav-actions{display:flex;align-items:center;gap:10px}
-    .login-btn{
-      min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:13px;
-      color:white;background:rgba(255,255,255,.04);font:inherit;font-weight:800;cursor:pointer;
-      transition:.2s ease;
-    }
-    .login-btn:hover{transform:translateY(-2px);border-color:rgba(77,220,255,.45)}
-    .account-service{cursor:pointer}
-    .account-service:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-    .account-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .account-card{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card);transition:.22s ease}
-    .account-card:hover{transform:translateY(-5px);border-color:rgba(128,93,255,.48)}
-    .account-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-    .account-card h3{font-size:1.05rem}
-    .account-tag{padding:6px 10px;border-radius:999px;background:rgba(54,213,139,.12);color:#77e6ad;font-size:.75rem;font-weight:800}
-    .account-card p{margin-top:10px;color:var(--muted);line-height:1.65;font-size:.9rem}
-    .account-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-    .account-meta span{padding:10px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.82rem}
-    .account-meta strong{display:block;color:white;margin-top:4px}
-    .account-price{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .account-price strong{font-family:"Orbitron",sans-serif;color:var(--gold)}
-    .choose-account{min-height:42px;padding:0 15px;border:0;border-radius:12px;color:white;background:linear-gradient(135deg,var(--purple),#6544e8);font:inherit;font-weight:800;cursor:pointer}
-    .modal{
-      position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:20px;
-      background:rgba(2,4,12,.78);backdrop-filter:blur(12px);
-    }
-    .modal.open{display:flex}
-    .modal-card{width:min(100%,430px);padding:28px;border:1px solid rgba(255,255,255,.13);border-radius:24px;background:#0b1122;box-shadow:var(--shadow)}
-    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .modal-head h2{font-family:"Orbitron",sans-serif;font-size:1.4rem}
-    .modal-close{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;color:white;background:transparent;font-size:1.1rem;cursor:pointer}
-    .login-form{display:grid;gap:15px;margin-top:22px}
-    .field{display:grid;gap:8px;color:var(--muted);font-size:.88rem;font-weight:700}
-    .field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;color:white;background:rgba(255,255,255,.04);font:inherit;outline:none}
-    .field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(128,93,255,.13)}
-    .form-message{min-height:22px;color:#77e6ad;font-size:.88rem}
-    .auth-switch{text-align:center;color:var(--muted);font-size:.88rem}
-    .auth-switch button{border:0;background:none;color:var(--cyan);font:inherit;font-weight:800;cursor:pointer}
-    .register-only{display:none}
-    .login-form.register-mode .register-only{display:grid}
-    .login-form.register-mode .login-only{display:none}
-    @media(max-width:860px){.nav-actions .nav-btn{display:none}.account-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:560px){.nav-actions{gap:7px}.login-btn{padding:0 12px}.account-grid{grid-template-columns:1fr}}
-
   </style>
 </head>
 
@@ -659,11 +613,8 @@
         <a href="#contact">Liên hệ</a>
       </div>
 
-      <div class="nav-actions">
-        <button class="login-btn" id="loginOpen" type="button">Đăng nhập</button>
-        <a class="nav-btn" href="https://discord.gg/drewstore" target="_blank" rel="noopener">Tham gia Discord</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
-      </div>
+      <a class="nav-btn" href="https://discord.gg/drewstore" target="_blank" rel="noopener">Tham gia Discord</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
     </div>
   </nav>
 
@@ -716,28 +667,9 @@
           <article class="service reveal"><div class="service-icon">💎</div><h3>Vật phẩm Minecraft</h3><p>Mua bán vật phẩm, tiền tệ và tài nguyên trong server với quy trình nhanh chóng.</p></article>
           <article class="service reveal"><div class="service-icon">⚡</div><h3>Giao dịch tự động</h3><p>Hệ thống xử lý đơn hàng thuận tiện, giúp khách hàng nhận sản phẩm nhanh hơn.</p></article>
           <article class="service reveal"><div class="service-icon">🛡️</div><h3>An toàn và uy tín</h3><p>Thông tin rõ ràng, hỗ trợ minh bạch và luôn ưu tiên quyền lợi của khách hàng.</p></article>
-          <article class="service reveal account-service" id="gameAccountService" role="button" tabindex="0" aria-label="Xem toàn bộ tài khoản game"><div class="service-icon">🎮</div><h3>Tài khoản Game</h3><p>Bấm để xem toàn bộ tài khoản game và lựa chọn tài khoản phù hợp.</p></article>
+          <article class="service reveal"><div class="service-icon">🎮</div><h3>Tài khoản Game</h3><p>Cung cấp tài khoản và sản phẩm game phù hợp nhiều nhu cầu và ngân sách.</p></article>
           <article class="service reveal"><div class="service-icon">🤖</div><h3>Discord Bot</h3><p>Thiết kế bot quản lý, bán hàng và hỗ trợ cộng đồng Discord cho server của bạn.</p></article>
           <article class="service reveal"><div class="service-icon">💬</div><h3>Hỗ trợ 24/7</h3><p>Giải đáp thắc mắc, xử lý đơn hàng và hỗ trợ sự cố nhanh chóng qua Discord.</p></article>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="accounts">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Kho tài khoản</span>
-          <h2 class="section-title">Toàn bộ tài khoản Game</h2>
-          <p class="section-desc">Lựa chọn tài khoản phù hợp. Bạn có thể thay tên game, thông tin và giá trực tiếp trong file HTML.</p>
-        </div>
-        <div class="account-grid">
-          <article class="account-card reveal"><div class="account-top"><h3>Minecraft Premium #01</h3><span class="account-tag">Còn hàng</span></div><p>Tài khoản chính chủ, đổi được thông tin, phù hợp chơi server Premium.</p><div class="account-meta"><span>Loại<strong>Full Access</strong></span><span>Bảo hành<strong>30 ngày</strong></span></div><div class="account-price"><strong>299.000đ</strong><button class="choose-account" data-account="Minecraft Premium #01" type="button">Lựa chọn</button></div></article>
-          <article class="account-card reveal"><div class="account-top"><h3>Liên Quân Mobile #02</h3><span class="account-tag">Còn hàng</span></div><p>Tài khoản nhiều tướng, trang phục đẹp, thông tin minh bạch.</p><div class="account-meta"><span>Rank<strong>Tinh Anh</strong></span><span>Skin<strong>85+</strong></span></div><div class="account-price"><strong>450.000đ</strong><button class="choose-account" data-account="Liên Quân Mobile #02" type="button">Lựa chọn</button></div></article>
-          <article class="account-card reveal"><div class="account-top"><h3>Free Fire #03</h3><span class="account-tag">Còn hàng</span></div><p>Tài khoản có nhiều vật phẩm nổi bật, phù hợp người chơi mới và lâu năm.</p><div class="account-meta"><span>Level<strong>68</strong></span><span>Vật phẩm<strong>Hiếm</strong></span></div><div class="account-price"><strong>380.000đ</strong><button class="choose-account" data-account="Free Fire #03" type="button">Lựa chọn</button></div></article>
-          <article class="account-card reveal"><div class="account-top"><h3>Valorant #04</h3><span class="account-tag">Còn hàng</span></div><p>Tài khoản rank ổn định, có skin súng và email thay đổi được.</p><div class="account-meta"><span>Rank<strong>Platinum</strong></span><span>Skin<strong>12</strong></span></div><div class="account-price"><strong>520.000đ</strong><button class="choose-account" data-account="Valorant #04" type="button">Lựa chọn</button></div></article>
-          <article class="account-card reveal"><div class="account-top"><h3>Roblox #05</h3><span class="account-tag">Còn hàng</span></div><p>Tài khoản lâu năm, có vật phẩm và lịch sử hoạt động ổn định.</p><div class="account-meta"><span>Năm tạo<strong>2021</strong></span><span>Robux<strong>1.500</strong></span></div><div class="account-price"><strong>260.000đ</strong><button class="choose-account" data-account="Roblox #05" type="button">Lựa chọn</button></div></article>
-          <article class="account-card reveal"><div class="account-top"><h3>Steam Game #06</h3><span class="account-tag">Còn hàng</span></div><p>Tài khoản Steam có nhiều game, kiểm tra danh sách trước khi mua.</p><div class="account-meta"><span>Số game<strong>24</strong></span><span>Trạng thái<strong>Sạch</strong></span></div><div class="account-price"><strong>690.000đ</strong><button class="choose-account" data-account="Steam Game #06" type="button">Lựa chọn</button></div></article>
         </div>
       </div>
     </section>
@@ -783,23 +715,6 @@
       <p>Made for Drew Store</p>
     </div>
   </footer>
-
-
-  <div class="modal" id="loginModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-      <div class="modal-head"><h2 id="loginTitle">Đăng nhập</h2><button class="modal-close" id="loginClose" type="button" aria-label="Đóng">✕</button></div>
-      <form class="login-form" id="loginForm">
-        <label class="field register-only">Email<input id="registerEmail" type="email" autocomplete="email" placeholder="Nhập email của bạn"></label>
-        <label class="field">Tên đăng nhập<input id="loginUsername" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập" required></label>
-        <label class="field">Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label>
-        <label class="field register-only">Nhập lại mật khẩu<input id="registerConfirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></label>
-        <button class="btn btn-primary" id="authSubmit" type="submit">Đăng nhập</button>
-        <p class="auth-switch login-only">Chưa có tài khoản? <button id="showRegister" type="button">Đăng ký ngay</button></p>
-        <p class="auth-switch register-only">Đã có tài khoản? <button id="showLogin" type="button">Quay lại đăng nhập</button></p>
-        <p class="form-message" id="loginMessage" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
 
   <script>
     const nav = document.getElementById("nav");
@@ -879,89 +794,6 @@
           window.innerWidth > 860 ? "perspective(950px) rotateX(0deg) rotateY(0deg) rotate(1deg)" : "none";
       });
     }
-
-
-    // Mở mục toàn bộ tài khoản khi bấm thẻ Tài khoản Game
-    const gameAccountService = document.getElementById("gameAccountService");
-    const openAccounts = () => document.getElementById("accounts")?.scrollIntoView({ behavior: "smooth" });
-    gameAccountService?.addEventListener("click", openAccounts);
-    gameAccountService?.addEventListener("keydown", event => {
-      if(event.key === "Enter" || event.key === " "){
-        event.preventDefault();
-        openAccounts();
-      }
-    });
-
-    // Modal đăng nhập giao diện mẫu (frontend)
-    const loginModal = document.getElementById("loginModal");
-    const loginOpen = document.getElementById("loginOpen");
-    const loginClose = document.getElementById("loginClose");
-    const loginForm = document.getElementById("loginForm");
-    const loginMessage = document.getElementById("loginMessage");
-    const loginTitle = document.getElementById("loginTitle");
-    const authSubmit = document.getElementById("authSubmit");
-    const showRegister = document.getElementById("showRegister");
-    const showLogin = document.getElementById("showLogin");
-    let authMode = "login";
-
-    const setAuthMode = mode => {
-      authMode = mode;
-      const registering = mode === "register";
-      loginForm.classList.toggle("register-mode", registering);
-      loginTitle.textContent = registering ? "Đăng ký tài khoản" : "Đăng nhập";
-      authSubmit.textContent = registering ? "Tạo tài khoản" : "Đăng nhập";
-      document.getElementById("registerEmail").required = registering;
-      document.getElementById("registerConfirmPassword").required = registering;
-      loginMessage.textContent = "";
-    };
-
-    const setLoginModal = open => {
-      loginModal.classList.toggle("open", open);
-      loginModal.setAttribute("aria-hidden", String(!open));
-      document.body.style.overflow = open ? "hidden" : "";
-      if(open) document.getElementById("loginUsername").focus();
-    };
-    loginOpen.addEventListener("click", () => { setAuthMode("login"); setLoginModal(true); });
-    showRegister.addEventListener("click", () => setAuthMode("register"));
-    showLogin.addEventListener("click", () => setAuthMode("login"));
-    loginClose.addEventListener("click", () => setLoginModal(false));
-    loginModal.addEventListener("click", event => { if(event.target === loginModal) setLoginModal(false); });
-    document.addEventListener("keydown", event => { if(event.key === "Escape") setLoginModal(false); });
-
-    loginForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const username = document.getElementById("loginUsername").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const users = JSON.parse(localStorage.getItem("drewStoreUsers") || "[]");
-
-      if(authMode === "register"){
-        const email = document.getElementById("registerEmail").value.trim();
-        const confirmPassword = document.getElementById("registerConfirmPassword").value;
-        if(password.length < 6){ loginMessage.textContent = "Mật khẩu phải có ít nhất 6 ký tự."; return; }
-        if(password !== confirmPassword){ loginMessage.textContent = "Hai mật khẩu không trùng nhau."; return; }
-        if(users.some(user => user.username.toLowerCase() === username.toLowerCase())){
-          loginMessage.textContent = "Tên đăng nhập đã tồn tại."; return;
-        }
-        users.push({ username, email, password });
-        localStorage.setItem("drewStoreUsers", JSON.stringify(users));
-        loginMessage.textContent = "Đăng ký thành công. Bạn có thể đăng nhập ngay.";
-        setTimeout(() => setAuthMode("login"), 700);
-        return;
-      }
-
-      const matched = users.find(user => user.username === username && user.password === password);
-      if(!matched){ loginMessage.textContent = "Sai tên đăng nhập hoặc mật khẩu."; return; }
-      loginMessage.textContent = `Đăng nhập thành công: ${username}`;
-      loginOpen.textContent = username;
-      setTimeout(() => setLoginModal(false), 600);
-    });
-
-    document.querySelectorAll(".choose-account").forEach(button => {
-      button.addEventListener("click", () => {
-        const account = button.dataset.account;
-        alert(`Bạn đã chọn ${account}. Hãy liên hệ Discord để hoàn tất đơn hàng.`);
-      });
-    });
 
   </script>
 </body>
