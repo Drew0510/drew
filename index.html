@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drew Store - Minecraft Premium</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#"><span class="logo-mark">D</span><span>DREW <b>STORE</b></span></a>
+  <nav class="nav"><a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#about">Giới thiệu</a></nav>
+  <div class="account-area">
+    <button id="open-auth" class="login-button">👤 <span id="account-label">Đăng nhập</span></button>
+    <div id="user-menu" class="user-menu" hidden><strong id="menu-username"></strong><button id="logout-button">Đăng xuất</button></div>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero container">
+  <div>
+    <span class="badge">MINECRAFT PREMIUM STORE</span>
+    <h1>Nâng cấp trải nghiệm <em>Minecraft của bạn</em></h1>
+    <p>Tài khoản Minecraft Premium chất lượng, giao nhanh và hỗ trợ tận tâm.</p>
+    <div class="actions"><a class="primary" href="#products">Xem sản phẩm</a><button id="hero-login" class="secondary">Đăng nhập ngay</button></div>
+    <div class="stats"><div><b>500+</b><span>Khách hàng</span></div><div><b>24/7</b><span>Hỗ trợ</span></div><div><b>100%</b><span>Uy tín</span></div></div>
+  </div>
+  <div class="visual"><div class="visual-bar">● ● ●</div><div class="visual-body"><small>DREW STORE</small><strong>MINECRAFT<br>PREMIUM</strong><span>PLAY WITHOUT LIMITS</span></div></div>
+</section>
+
+<section id="products" class="products">
+<div class="container">
+  <span class="badge">SẢN PHẨM NỔI BẬT</span><h2>Chọn tài khoản phù hợp</h2>
+  <div class="grid">
+    <article class="card"><span class="icon">⛏️</span><h3>Minecraft Premium</h3><p>Tài khoản Premium cơ bản để chơi server chính hãng.</p><b class="price">99.000đ</b><button class="buy require-login">Mua ngay</button></article>
+    <article class="card featured"><span class="popular">PHỔ BIẾN</span><span class="icon">💎</span><h3>Premium Full Access</h3><p>Tài khoản toàn quyền, sử dụng lâu dài và đổi thông tin.</p><b class="price">199.000đ</b><button class="buy require-login">Mua ngay</button></article>
+    <article class="card"><span class="icon">👑</span><h3>Premium VIP</h3><p>Gói cao cấp kèm hỗ trợ ưu tiên và bảo hành tốt hơn.</p><b class="price">299.000đ</b><button class="buy require-login">Mua ngay</button></article>
+  </div>
+</div>
+</section>
+
+<section id="about" class="about container">
+  <div><span class="badge">DREW STORE</span><h2>Uy tín tạo nên thương hiệu</h2><p>Giao diện tím đen như phong cách Drew Store cũ, chỉ thêm đăng ký, đăng nhập và đăng xuất.</p></div>
+  <div class="checks"><span>✓ Giao diện responsive</span><span>✓ Firebase Authentication</span><span>✓ Giữ phiên đăng nhập</span></div>
+</section>
+</main>
+
+<footer>© 2026 Drew Store</footer>
+
+<div id="auth-modal" class="modal" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="auth-card">
+    <button class="close" data-close>×</button>
+    <div class="logo-mark center-logo">D</div>
+    <h2 id="auth-title">Đăng nhập</h2>
+    <p id="auth-desc" class="muted">Chào mừng bạn quay lại.</p>
+    <p id="auth-message" class="message"></p>
+    <form id="login-form">
+      <label>Tên tài khoản<input name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required></label>
+      <label>Mật khẩu<input name="password" type="password" minlength="6" required></label>
+      <button class="submit">Đăng nhập</button>
+    </form>
+    <form id="register-form" hidden>
+      <label>Tên tài khoản<input name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required></label>
+      <label>Mật khẩu<input name="password" type="password" minlength="6" required></label>
+      <label>Nhập lại mật khẩu<input name="confirmPassword" type="password" minlength="6" required></label>
+      <button class="submit">Tạo tài khoản</button>
+    </form>
+    <p class="switch"><span id="switch-text">Chưa có tài khoản?</span> <button id="switch-auth">Đăng ký ngay</button></p>
+  </section>
+</div>
+<script type="module" src="./js/auth.js"></script>
+</body></html>
